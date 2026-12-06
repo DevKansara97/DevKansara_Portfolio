@@ -8,7 +8,8 @@ import { motion } from 'framer-motion';
 
 import { collection, addDoc } from 'firebase/firestore';
 import { db } from '../firebase'; 
-import { useState } from 'react';
+import { sendContactEmail } from '@/lib/emailjs';
+import { useState, type FormEvent } from 'react';
 
 // Custom Icons
 const LeetCode = (props) => (
@@ -54,17 +55,26 @@ const Contact = () => {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSending(true);
     setStatus('');
     try {
-      await addDoc(collection(db, `artifacts/dev-kansara/public/data/messages`), {
-        name, email, subject, message, timestamp: new Date(),
-      });
+      await sendContactEmail({ name, email, subject, message });
+
+      // Keep Firestore logging as a non-blocking backup
+      try {
+        await addDoc(collection(db, `artifacts/dev-kansara/public/data/messages`), {
+          name, email, subject, message, timestamp: new Date(),
+        });
+      } catch (firestoreError) {
+        console.warn('Firestore backup log failed:', firestoreError);
+      }
+
       setStatus('Message sent successfully!');
       setName(''); setEmail(''); setSubject(''); setMessage('');
     } catch (error) {
+      console.error('Failed to send contact email:', error);
       setStatus('Failed to send message. Please try again.');
     } finally {
       setIsSending(false);

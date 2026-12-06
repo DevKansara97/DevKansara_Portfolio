@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "@hookform/resolvers": "^3.9.0",
     "@radix-ui/react-accordion": "^1.2.0",
     "@radix-ui/react-alert-dialog": "^1.1.1",
@@ -87,7 +88,9 @@
     "esbuild": "^0.25.0",
     "vite": {
       "esbuild": "^0.25.0"
-    }
+    },
+    "baseline-browser-mapping": "latest",
+    "caniuse-lite": "1.0.30001830"
   },
   "description": "Cloned_Repo",
   "main": "eslint.config.js",
