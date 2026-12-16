@@ -15,7 +15,9 @@ const Work = () => {
       location: 'Ahmedabad',
       description: '',
       responsibilities: [
-        'Conduct hands-on problem solving and doubt solving sessions for 40+ M.Tech Students.'
+        'Conducted weekly 𝟮-𝗵𝗼𝘂𝗿 live coding sessions solving LeetCode problems on Recursion, Arrays, Linked Lists, Stacks, Queues, Trees, Hashing, and Heaps.',
+        'Conducted 𝟯 𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗲 and 𝟮 𝗴𝗿𝗮𝗱𝗲𝗱 𝗰𝗼𝗻𝘁𝗲𝘀𝘁𝘀, including problem selection, solution discussions, and doubt resolution through a platform ',
+        'Interacted with 𝟯𝟴 𝗠𝗧𝗲𝗰𝗵 and 𝟮 𝗣𝗵𝗗 students.'
       ],
       skills:  [
         { name: 'Data Structures', url: 'https://en.wikipedia.org/wiki/Data_structure' },
